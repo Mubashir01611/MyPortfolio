@@ -1,0 +1,63 @@
+// Deliberately plain: real styling comes once the portfolio's look is decided.
+.contact {
+  max-width: 36rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+.field {
+  margin-bottom: 1rem;
+
+  label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.5rem;
+    font: inherit;
+    border: 1px solid #888;
+    border-radius: 4px;
+
+    &[aria-invalid='true'] {
+      border-color: #b00020;
+    }
+  }
+}
+
+.field-error {
+  margin: 0.25rem 0 0;
+  color: #b00020;
+  font-size: 0.875rem;
+}
+
+.notice {
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+
+  &--success {
+    background: #e6f4ea;
+    color: #1e4620;
+  }
+
+  &--error {
+    background: #fdecea;
+    color: #b00020;
+  }
+}
+
+button {
+  padding: 0.6rem 1.25rem;
+  font: inherit;
+  cursor: pointer;
+
+  &[disabled] {
+    cursor: wait;
+    opacity: 0.6;
+  }
+}

@@ -1,0 +1,60 @@
+<section class="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">Contact me</h2>
+
+  @if (status() === 'sent') {
+    <div class="notice notice--success" role="status">
+      <p>Thank you! Your message has been sent. I will get back to you soon.</p>
+      <button type="button" (click)="sendAnother()">Send another message</button>
+    </div>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" type="text" formControlName="name" autocomplete="name"
+               [attr.aria-invalid]="errorFor('name') ? 'true' : null"
+               [attr.aria-describedby]="errorFor('name') ? 'name-error' : null" />
+        @if (errorFor('name'); as message) {
+          <p class="field-error" id="name-error" role="alert">{{ message }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" autocomplete="email"
+               [attr.aria-invalid]="errorFor('email') ? 'true' : null"
+               [attr.aria-describedby]="errorFor('email') ? 'email-error' : null" />
+        @if (errorFor('email'); as message) {
+          <p class="field-error" id="email-error" role="alert">{{ message }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="subject">Subject</label>
+        <input id="subject" type="text" formControlName="subject"
+               [attr.aria-invalid]="errorFor('subject') ? 'true' : null"
+               [attr.aria-describedby]="errorFor('subject') ? 'subject-error' : null" />
+        @if (errorFor('subject'); as message) {
+          <p class="field-error" id="subject-error" role="alert">{{ message }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" rows="6" formControlName="message"
+                  [attr.aria-invalid]="errorFor('message') ? 'true' : null"
+                  [attr.aria-describedby]="errorFor('message') ? 'message-error' : null"></textarea>
+        @if (errorFor('message'); as message) {
+          <p class="field-error" id="message-error" role="alert">{{ message }}</p>
+        }
+      </div>
+
+      @if (formError(); as message) {
+        <p class="notice notice--error" role="alert">{{ message }}</p>
+      }
+
+      <button type="submit" [disabled]="status() === 'sending'">
+        {{ status() === 'sending' ? 'Sending…' : 'Send message' }}
+      </button>
+    </form>
+  }
+</section>
