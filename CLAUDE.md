@@ -11,7 +11,7 @@ Personal portfolio for a .NET + Angular developer, built to win freelance client
 - Writes English and Roman Urdu. Reply in the language they use; keep technical terms in English.
 
 ## Machine setup (verified 2026-12-19)
-- Windows 11. .NET SDKs 7, 8, 10. Node 26 (Angular CLI warns "unsupported" but builds work; Node 22 LTS is the safe choice). npm 11. Git. `dotnet-ef` 9.0.0 installed globally.
+- Windows 11. .NET SDKs 7, 8, 10. Node 26 (fine: Angular CLI 22 supports Node >=26; the old "unsupported" warning only applied to Angular 19). npm 11. No global `ng`: use `npx ng` inside `frontend/`. Git. `dotnet-ef` 9.0.0 installed globally.
 - SQL Server 2025 Developer, default instance, reachable as `localhost` (Windows auth). The VS Code MSSQL extension is the SQL client.
 - Reference project with a working setup: `D:\GitHub\HotelManagementSystem` (Angular 19 + .NET 8, Clean Architecture). Reuse its patterns where useful.
 
@@ -34,4 +34,6 @@ The owner's CV is summarised in `content/cv.md` (read it first). Employer/client
 - Frontend host decided: Vercel. The owner's real goal is understanding the full request journey (browser -> DNS -> Vercel -> API on MonsterASP.NET/IIS -> SQL Server), so build in small steps and show each hop (DevTools Network tab, logs).
 - **Backend scaffolded and tested locally** in `backend/` (net8.0, `Portfolio.sln`): Clean Architecture in `src/` = `Portfolio.Domain` <- `Portfolio.Application` <- `Portfolio.Infrastructure`; `Portfolio.Api` is the composition root. No MediatR/AutoMapper (commercial licences now): plain use-case services, manual mapping, FluentValidation, a small `Result<T>`/`Error` type, problem-details errors, global exception handler, CORS from `Cors:AllowedOrigins`, rate limiting (`contact-form` policy), `/health` with DB check.
 - First feature: `POST /api/contact-messages` (+ `GET /api/ping`). EF Core 8 migration `InitialCreate` applied to local `PortfolioDb` (connection string in `appsettings.Development.json`, Windows auth, no secret). On the server set `ConnectionStrings__DefaultConnection` and `Cors__AllowedOrigins__0` as environment variables.
-- Not done yet: nothing committed, not deployed to MonsterASP.NET, no unit tests, no Hangfire e-mail, no Angular `frontend/`, no GitHub Actions.
+- **Angular 22 app scaffolded** in `frontend/` (project name `portfolio`, standalone components, SCSS, Vitest, no SSR; build output `dist/portfolio/browser`). `environment.ts` (apiUrl `http://localhost:5203`) / `environment.prod.ts` (placeholder `https://CHANGE-ME.runasp.net`, to be overwritten by the pipeline from `API_URL`) wired via `fileReplacements` (verified); `provideHttpClient(withFetch())` registered.
+- Git: first commit made with a one-off identity (no `user.name`/`user.email` configured on this machine). `content/cv.md` is intentionally NOT committed yet: it contains the owner's Gmail address and the owner has not decided whether it may go in history.
+- Not done yet: contact form UI, not deployed to MonsterASP.NET, no backend unit tests, no Hangfire e-mail, no `vercel.json`, no GitHub Actions.
