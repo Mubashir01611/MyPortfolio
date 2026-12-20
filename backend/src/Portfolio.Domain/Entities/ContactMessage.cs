@@ -22,6 +22,9 @@ public class ContactMessage
     public string Message { get; private set; } = string.Empty;
     public DateTime CreatedAtUtc { get; private set; }
 
+    /// <summary>Has the site owner read this message yet? New messages start unread.</summary>
+    public bool IsRead { get; private set; }
+
     // Required by EF Core to materialise rows. Private so nobody creates an invalid entity with it.
     private ContactMessage() { }
 
@@ -36,6 +39,10 @@ public class ContactMessage
             Subject = subject.Trim(),
             Message = message.Trim(),
             CreatedAtUtc = utcNow,
+            IsRead = false,
         };
     }
+
+    /// <summary>Lets the owner flag the message as read or unread (an idempotent state change).</summary>
+    public void SetRead(bool isRead) => IsRead = isRead;
 }

@@ -4,6 +4,7 @@ public enum ErrorType
 {
     Validation,
     NotFound,
+    Unauthorized,
     Conflict,
     Unexpected,
 }
@@ -22,6 +23,8 @@ public sealed record Error(
         new(ErrorType.Validation, "Validation.Failed", "One or more validation errors occurred.", errors);
 
     public static Error NotFound(string code, string description) => new(ErrorType.NotFound, code, description);
+
+    public static Error Unauthorized(string code, string description) => new(ErrorType.Unauthorized, code, description);
 
     public static Error Conflict(string code, string description) => new(ErrorType.Conflict, code, description);
 }

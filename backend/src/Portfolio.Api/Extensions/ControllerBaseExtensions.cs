@@ -23,6 +23,9 @@ public static class ControllerBaseExtensions
             case ErrorType.NotFound:
                 return controller.Problem(error.Description, statusCode: StatusCodes.Status404NotFound, title: error.Code);
 
+            case ErrorType.Unauthorized:
+                return controller.Problem(error.Description, statusCode: StatusCodes.Status401Unauthorized, title: error.Code);
+
             case ErrorType.Conflict:
                 return controller.Problem(error.Description, statusCode: StatusCodes.Status409Conflict, title: error.Code);
 
