@@ -480,3 +480,6 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Personal CV notes (contains private contact details) - never commit
+content/cv.md
