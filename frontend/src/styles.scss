@@ -1,1 +1,337 @@
-/* You can add global styles to this file, and also import other style files */
+/*
+ * Global styles = the design system of the whole site.
+ * Colours live in CSS custom properties ("tokens") so switching theme is just changing
+ * the data-theme attribute on <html>; no component needs to know which theme is active.
+ */
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0a0e14;
+  --bg-elevated: #0f1520;
+  --surface: #131b27;
+  --surface-2: #19232f;
+  --border: #243142;
+  --text: #e8eef6;
+  --text-muted: #9fb0c3;
+  --accent: #2dd4bf;
+  --accent-strong: #5eead4;
+  --accent-2: #818cf8;
+  --on-accent: #042320;
+  --danger: #ff8a8a;
+  --danger-bg: rgba(255, 99, 99, 0.12);
+  --success: #7ee2b0;
+  --success-bg: rgba(52, 211, 153, 0.12);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --hero-glow: radial-gradient(60% 50% at 80% 0%, rgba(129, 140, 248, 0.18), transparent 70%),
+    radial-gradient(50% 40% at 0% 20%, rgba(45, 212, 191, 0.14), transparent 70%);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f8fb;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #eef2f7;
+  --border: #d9e1ec;
+  --text: #0f1b2d;
+  --text-muted: #46566d;
+  --accent: #0f766e;
+  --accent-strong: #0d9488;
+  --accent-2: #4f46e5;
+  --on-accent: #ffffff;
+  --danger: #b3261e;
+  --danger-bg: #fdecea;
+  --success: #17613b;
+  --success-bg: #e3f6ec;
+  --shadow: 0 10px 30px rgba(15, 27, 45, 0.1);
+  --hero-glow: radial-gradient(60% 50% at 80% 0%, rgba(79, 70, 229, 0.1), transparent 70%),
+    radial-gradient(50% 40% at 0% 20%, rgba(15, 118, 110, 0.1), transparent 70%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 0.5em;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--accent-strong);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- layout helpers ---------- */
+
+.container {
+  width: min(100% - 2.5rem, 68rem);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+  scroll-margin-top: 4rem; /* sticky header height, so anchor jumps don't hide the title */
+}
+
+.section--alt {
+  background: var(--bg-elevated);
+  border-block: 1px solid var(--border);
+}
+
+.section__eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--accent-strong);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.section__title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.section__lead {
+  max-width: 42rem;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- shared components ---------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.card--hover:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease,
+    border-color 0.15s ease;
+
+  &:hover {
+    background: var(--accent-strong);
+    text-decoration: none;
+    transform: translateY(-1px);
+  }
+
+  &[disabled] {
+    cursor: wait;
+    opacity: 0.6;
+    transform: none;
+  }
+
+  &--ghost {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--text);
+
+    &:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+    }
+  }
+
+  &--small {
+    padding: 0.4rem 0.85rem;
+    font-size: 0.875rem;
+  }
+
+  &--danger {
+    background: transparent;
+    border-color: var(--danger);
+    color: var(--danger);
+
+    &:hover {
+      background: var(--danger-bg);
+    }
+  }
+}
+
+/* Form controls (used by the contact form and the admin login) */
+
+.field {
+  margin-bottom: 1.1rem;
+
+  label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font: inherit;
+    transition: border-color 0.15s ease;
+
+    &:hover {
+      border-color: var(--text-muted);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--accent-strong);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+    }
+
+    &[aria-invalid='true'] {
+      border-color: var(--danger);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 8rem;
+  }
+}
+
+.field-error {
+  margin: 0.3rem 0 0;
+  color: var(--danger);
+  font-size: 0.85rem;
+}
+
+.notice {
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+
+  &--success {
+    background: var(--success-bg);
+    color: var(--success);
+  }
+
+  &--error {
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+}
+
+/* Scroll reveal: elements start slightly low and transparent, then fade in (see reveal.directive.ts). */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+
+    &.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

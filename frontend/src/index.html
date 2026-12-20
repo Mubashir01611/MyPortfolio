@@ -1,13 +1,28 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <title>Portfolio</title>
+  <title>Muhammad Mubashir | Full-Stack .NET Developer</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Muhammad Mubashir is a full-stack .NET developer building enterprise web apps with ASP.NET Core, Angular and SQL Server. Available for freelance projects.">
+  <meta name="theme-color" content="#0a0e14">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Muhammad Mubashir | Full-Stack .NET Developer">
+  <meta property="og:description" content="ASP.NET Core, Angular and SQL Server. Clean Architecture, production deployments, live issue resolution.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- Apply the saved theme before the first paint so the page never flashes the wrong colours. -->
+  <script>
+    try {
+      var t = localStorage.getItem('portfolio-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <app-root></app-root>
+  <noscript>This portfolio needs JavaScript enabled to run.</noscript>
 </body>
 </html>

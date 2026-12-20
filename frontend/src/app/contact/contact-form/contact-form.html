@@ -1,10 +1,9 @@
-<section class="contact" aria-labelledby="contact-title">
-  <h2 id="contact-title">Contact me</h2>
+<div class="contact-form">
 
   @if (status() === 'sent') {
     <div class="notice notice--success" role="status">
       <p>Thank you! Your message has been sent. I will get back to you soon.</p>
-      <button type="button" (click)="sendAnother()">Send another message</button>
+      <button type="button" class="btn btn--ghost btn--small" (click)="sendAnother()">Send another message</button>
     </div>
   } @else {
     <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
@@ -52,9 +51,9 @@
         <p class="notice notice--error" role="alert">{{ message }}</p>
       }
 
-      <button type="submit" [disabled]="status() === 'sending'">
+      <button type="submit" class="btn" [disabled]="status() === 'sending'">
         {{ status() === 'sending' ? 'Sending…' : 'Send message' }}
       </button>
     </form>
   }
-</section>
+</div>

@@ -1,9 +1,20 @@
 import { Routes } from '@angular/router';
+import { adminGuard } from './admin/admin.guard';
+import { Home } from './home/home';
 
 export const routes: Routes = [
+  { path: '', component: Home, title: 'Muhammad Mubashir | Full-Stack .NET Developer' },
   {
-    path: '',
-    // Lazy-loaded: the form's code is downloaded only when this route is visited.
-    loadComponent: () => import('./contact/contact-form/contact-form').then((m) => m.ContactForm),
+    path: 'admin/login',
+    title: 'Admin sign in',
+    loadComponent: () => import('./admin/admin-login').then((m) => m.AdminLogin),
   },
+  {
+    path: 'admin',
+    title: 'Inbox',
+    canActivate: [adminGuard],
+    // Lazy-loaded: visitors of the public site never download the admin code.
+    loadComponent: () => import('./admin/admin-inbox').then((m) => m.AdminInbox),
+  },
+  { path: '**', redirectTo: '' },
 ];
